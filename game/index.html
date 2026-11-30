@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Lullock — a slow puzzle for switching off</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #070914; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #cfd2e8;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #stage {
+    position: relative;
+    width: min(960px, 100vw);
+    aspect-ratio: 960 / 640;
+  }
+  #scene { display: block; width: 100%; height: 100%; border-radius: 6px; }
+  #hud { position: absolute; inset: 0; pointer-events: none; text-align: center; }
+  #hud h1 {
+    margin: 26px 0 0;
+    font-size: 34px;
+    font-weight: 400;
+    letter-spacing: 0.35em;
+    text-indent: 0.35em;
+    color: #e9e4d4;
+  }
+  #subtitle {
+    margin: 4px 0 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: #9aa0c2;
+  }
+  #hint {
+    position: absolute;
+    left: 0; right: 0; bottom: 54px;
+    margin: 0 auto;
+    max-width: 560px;
+    padding: 0 24px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #aab0d0;
+    transition: opacity 1.2s ease;
+  }
+  #keys {
+    position: absolute;
+    left: 0; right: 0; bottom: 14px;
+    margin: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 11.5px;
+    letter-spacing: 0.05em;
+    color: #6d7398;
+  }
+  #moons {
+    position: absolute;
+    left: 0; right: 0; bottom: 96px;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+  }
+  #moons .moon {
+    width: 13px; height: 13px;
+    border-radius: 50%;
+    border: 1px solid #8d93b5;
+    background: transparent;
+    transition: background 1s ease, box-shadow 1s ease;
+  }
+  #moons .moon.lit {
+    background: #f2d9a0;
+    border-color: #f2d9a0;
+    box-shadow: 0 0 12px 3px rgba(242, 217, 160, 0.55);
+  }
+  #breath-text {
+    position: absolute;
+    left: 0; right: 0; top: 46%;
+    margin: 0;
+    font-size: 26px;
+    font-style: italic;
+    letter-spacing: 0.14em;
+    color: #efe8d2;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+  }
+  #breath-text.show { opacity: 0.95; }
+  #goodnight {
+    position: absolute;
+    left: 0; right: 0; bottom: 96px;
+    margin: 0;
+    font-size: 24px;
+    font-style: italic;
+    letter-spacing: 0.1em;
+    color: #efe8d2;
+  }
+  button {
+    pointer-events: auto;
+    font-family: system-ui, -apple-system, sans-serif;
+    background: transparent;
+    color: #c9cede;
+    border: 1px solid #565d84;
+    border-radius: 999px;
+    padding: 9px 22px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+  }
+  button:hover { border-color: #e8c98a; color: #f2d9a0; }
+  #again {
+    position: absolute;
+    left: 50%; bottom: 52px;
+    transform: translateX(-50%);
+  }
+  #sound {
+    position: absolute;
+    top: 16px; right: 16px;
+    padding: 6px 14px;
+    font-size: 11.5px;
+    border-color: #3c4266;
+    color: #8d93b5;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" width="960" height="640"></canvas>
+  <div id="hud">
+    <h1>Lullock</h1>
+    <p id="subtitle">a slow puzzle for switching off</p>
+    <p id="hint">Turn the rings so the three moons gather under the beam. Take your time — nothing here is in a hurry.</p>
+    <div id="moons" aria-label="moons gathered">
+      <span class="moon" id="moon-0"></span>
+      <span class="moon" id="moon-1"></span>
+      <span class="moon" id="moon-2"></span>
+    </div>
+    <p id="breath-text"></p>
+    <p id="goodnight" hidden>goodnight — rest well</p>
+    <button id="again" hidden>begin again</button>
+    <button id="sound" type="button">sound: on</button>
+    <p id="keys">&larr; &rarr; turn the ring &nbsp;·&nbsp; &uarr; &darr; choose a ring &nbsp;·&nbsp; or drag a ring with the mouse</p>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
